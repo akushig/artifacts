@@ -17,6 +17,12 @@
 2. 루트 `index.html` 목록에 링크 한 줄을 추가한다.
 3. `main` 브랜치에 push. 1~2분 뒤 `https://akushig.github.io/artifacts/앱이름/` 로 열린다.
 
+## 배포 구조
+
+- GitHub Pages 소스: `gh-pages` 브랜치 `/` (Jekyll 없이 정적 파일 그대로 서빙, `.nojekyll`)
+- `main` 은 작업용 기본 브랜치이고, 내용은 `gh-pages` 와 같게 유지합니다.
+  → 앱을 추가할 때는 `main` 에 커밋한 뒤 `gh-pages` 로도 푸시(fast-forward)한다.
+
 ## 참고
 
 - `.nojekyll` 때문에 Jekyll 빌드 없이 파일이 그대로 서빙됩니다.
