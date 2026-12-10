@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<title>artifacts · 정적 앱 모음</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg0:#0a1020; --ink:#eef3ff; --ink-dim:#9fb0cd; --ink-faint:#6b7c99;
+    --line:rgba(255,255,255,.10); --gold:#ffd23f; --blue:#4f9dff;
+  }
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    color:var(--ink); background:
+      radial-gradient(120% 90% at 50% -10%, #1d2b4a 0%, #101a2d 42%, #080d18 100%) fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:56px 20px 72px}
+  header h1{font-size:1.9rem;margin:0 0 8px;letter-spacing:-.01em}
+  header p{margin:0 0 36px;color:var(--ink-dim);font-size:.98rem;line-height:1.6}
+  .badge{
+    display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--gold);border:1px solid rgba(255,210,63,.35);border-radius:999px;
+    padding:4px 10px;margin-bottom:18px;
+  }
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  li a{
+    display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;
+    background:linear-gradient(180deg,rgba(28,40,64,.86),rgba(20,30,50,.72));
+    border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+  }
+  li a:hover,li a:focus-visible{
+    transform:translateY(-2px);border-color:rgba(79,157,255,.45);
+    box-shadow:0 12px 28px rgba(0,0,0,.45);outline:none;
+  }
+  .icon{
+    flex:0 0 48px;height:48px;border-radius:12px;display:grid;place-items:center;
+    font-size:1.5rem;background:rgba(79,157,255,.14);border:1px solid rgba(79,157,255,.25);
+  }
+  .meta{min-width:0}
+  .name{font-size:1.05rem;font-weight:600;margin:0 0 4px}
+  .desc{margin:0;font-size:.88rem;color:var(--ink-dim);line-height:1.5}
+  .arrow{margin-left:auto;color:var(--ink-faint);font-size:1.2rem}
+  footer{margin-top:44px;color:var(--ink-faint);font-size:.82rem;line-height:1.7}
+  footer code{color:var(--ink-dim);background:rgba(255,255,255,.06);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">artifacts</div>
+      <h1>정적 앱 모음</h1>
+      <p>브라우저에서 바로 여는 작은 앱들입니다. 앱마다 주소가 따로 있어요.</p>
+    </header>
+
+    <ul>
+      <li>
+        <a href="./pokemon-tcg/">
+          <span class="icon">🃏</span>
+          <span class="meta">
+            <span class="name">포켓몬 카드 대전</span>
+            <span class="desc">MEGA 스타터 ex 덱으로 하는 1:1 카드 배틀 · 두 기기 대전 지원</span>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>
+      새 앱은 이 저장소의 폴더 하나로 추가됩니다.<br>
+      예: <code>pokemon-tcg/</code> → <code>/artifacts/pokemon-tcg/</code>
+    </footer>
+  </div>
+</body>
+</html>

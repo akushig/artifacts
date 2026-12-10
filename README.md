@@ -1,0 +1,24 @@
+# artifacts
+
+정적 웹 앱 모음. GitHub Pages로 서빙합니다.
+
+- 사이트 루트: https://akushig.github.io/artifacts/
+- 앱은 폴더 하나 = 주소 하나로 붙입니다.
+
+## 앱 목록
+
+| 앱 | 주소 | 폴더 |
+| --- | --- | --- |
+| 포켓몬 카드 대전 (MEGA 스타터 ex) | https://akushig.github.io/artifacts/pokemon-tcg/ | `pokemon-tcg/` |
+
+## 새 앱 추가하기
+
+1. `앱이름/index.html` 로 파일을 넣는다. (필요하면 `app.js`, `style.css` 등 함께)
+2. 루트 `index.html` 목록에 링크 한 줄을 추가한다.
+3. `main` 브랜치에 push. 1~2분 뒤 `https://akushig.github.io/artifacts/앱이름/` 로 열린다.
+
+## 참고
+
+- `.nojekyll` 때문에 Jekyll 빌드 없이 파일이 그대로 서빙됩니다.
+- 각 앱은 자기 완결형 HTML 한 장으로 만들어도 되고, 폴더 안에 여러 파일을 둬도 됩니다.
+- `pokemon-tcg/index.html`은 카드 이미지 43장이 base64로 인라인된 단일 파일이라 외부 요청 없이 뜹니다.
