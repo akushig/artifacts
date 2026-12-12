@@ -4,7 +4,7 @@
  *  - img/ · packs/ · icons/   : cache-first (빠른 로딩)
  *  - 외부 CDN(pokemoncard.co.kr)·MQTT(shiftr.io 등) : 가로채지 않고 그대로 통과
  */
-const VERSION = 'ptcg-v1';
+const VERSION = 'ptcg-v2';
 const CACHE = VERSION + '-assets';
 const SCOPE = new URL('./', self.location).pathname;   // 예: /artifacts/pokemon-tcg/
 const PRECACHE = [
