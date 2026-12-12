@@ -23,6 +23,22 @@
 - `main` 은 작업용 기본 브랜치이고, 내용은 `gh-pages` 와 같게 유지합니다.
   → 앱을 추가할 때는 `main` 에 커밋한 뒤 `gh-pages` 로도 푸시(fast-forward)한다.
 
+## 포켓몬 카드 대전 — PWA(설치형 앱)
+
+`pokemon-tcg/` 는 브라우저에서 앱처럼 설치해 쓸 수 있습니다.
+데스크톱 Chrome/Edge: 주소창 오른쪽의 **설치 아이콘**을 누르거나, `⋮` → **앱** → **이 사이트를 앱으로 설치**.
+(Windows 시작 메뉴·작업표시줄, macOS Launchpad/Dock 에 아이콘이 생기고 별도 창으로 열립니다.)
+
+- `manifest.webmanifest` — 이름 `포켓몬 카드 배틀` / 짧은 이름 `포켓몬TCG`, `start_url`·`scope` `/artifacts/pokemon-tcg/`, `display: standalone`, 테마·배경 `#0b1020`
+- `sw.js` — 서비스워커. `index.html`·`data/*.json` 은 network-first(최신 우선, 오프라인은 캐시), `img/`·`packs/`·`icons/` 는 cache-first, 외부 CDN(pokemoncard.co.kr)·MQTT(shiftr.io)는 가로채지 않고 통과
+- 아이콘 — `favicon.svg`(벡터)·`favicon-32.png`·`favicon.ico`, `icons/icon-192.png`·`icons/icon-512.png`(any/maskable 공용)·`icons/apple-touch-icon.png`(180)·`icons/icon-1024.png`
+- `.static-manifest.json` — 245px 그림 목록. 지우면 재빌드 때 대전 카드가 140px로 떨어지니 그대로 둔다.
+
+재빌드(파비콘·아이콘·매니페스트·서비스워커까지 함께 생성됨):
+
+    python3 tools/build_site.py --out ../repo-artifacts/pokemon-tcg --page
+
+
 ## 참고
 
 - `.nojekyll` 때문에 Jekyll 빌드 없이 파일이 그대로 서빙됩니다.
